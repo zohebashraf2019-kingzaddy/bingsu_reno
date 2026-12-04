@@ -242,32 +242,42 @@
           <a class="btn btn--ghost" href="https://www.tiktok.com/@bingsu_reno" target="_blank" rel="noopener">More on TikTok ↗</a>
         </header>
 
-        <div class="reels">
-          <figure class="reel reel--feature reveal">
+        <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="Bingsu Reno videos">
+          <div class="carousel__track reels" data-track tabindex="0">
+          <figure class="reel" data-slide>
             <div class="reel__frame">
-              <video src="assets/video/best-dessert-review.mp4" poster="assets/video/best-dessert-review.jpg" muted loop playsinline preload="none" data-reel></video>
+              <video src="assets/video/best-dessert-review.mp4" poster="assets/video/best-dessert-review.jpg" muted loop playsinline preload="none" data-reel aria-label="The Bingsu Reno truck — a local creator calls it the best dessert in Reno"></video>
               <button class="reel__sound" data-sound aria-label="Play with sound">🔈 Tap for sound</button>
             </div>
             <figcaption><strong>“Best dessert in Reno”</strong><span>A local food creator stopped by the truck.</span></figcaption>
           </figure>
-          <figure class="reel reveal">
+          <figure class="reel" data-slide>
             <div class="reel__frame">
-              <video src="assets/video/melon-truck.mp4" poster="assets/video/melon-truck.jpg" muted loop playsinline preload="none" data-reel></video>
+              <video src="assets/video/melon-truck.mp4" poster="assets/video/melon-truck.jpg" muted loop playsinline preload="none" data-reel aria-label="Melon bingsu in front of the pink Bingsu Reno truck"></video>
+              <button class="reel__sound" data-sound aria-label="Play with sound">🔈 Tap for sound</button>
             </div>
             <figcaption><strong>Melon bingsu</strong><span>Served in a real melon.</span></figcaption>
           </figure>
-          <figure class="reel reveal">
+          <figure class="reel" data-slide>
             <div class="reel__frame">
-              <video src="assets/video/mango-drizzle.mp4" poster="assets/video/mango-drizzle.jpg" muted loop playsinline preload="none" data-reel></video>
+              <video src="assets/video/mango-drizzle.mp4" poster="assets/video/mango-drizzle.jpg" muted loop playsinline preload="none" data-reel aria-label="Mango cheesecake bingsu getting its final drizzle"></video>
+              <button class="reel__sound" data-sound aria-label="Play with sound">🔈 Tap for sound</button>
             </div>
             <figcaption><strong>The final drizzle</strong><span>Mango cheesecake, finished to order.</span></figcaption>
           </figure>
-          <figure class="reel reel--square reveal">
+          <figure class="reel" data-slide>
             <div class="reel__frame">
-              <video src="assets/video/strawberry-gold.mp4" poster="assets/video/strawberry-gold.jpg" muted loop playsinline preload="none" data-reel></video>
+              <video src="assets/video/strawberry-gold.mp4" poster="assets/video/strawberry-gold.jpg" muted loop playsinline preload="none" data-reel aria-label="Strawberry cheesecake bingsu"></video>
+              <button class="reel__sound" data-sound aria-label="Play with sound">🔈 Tap for sound</button>
             </div>
             <figcaption><strong>Strawberry cheesecake</strong><span>Our customer favourite.</span></figcaption>
           </figure>
+          </div>
+          <div class="carousel__controls">
+            <button class="carousel__btn" data-prev aria-label="Previous video">‹</button>
+            <div class="carousel__dots" data-dots></div>
+            <button class="carousel__btn" data-next aria-label="Next video">›</button>
+          </div>
         </div>
       </div>
     </section>
@@ -316,13 +326,22 @@
           <p class="eyebrow">From our feed</p>
           <h2>Too pretty <em>not to share.</em></h2>
         </header>
-        <div class="gallery__grid">
-          <button class="g g--tall" data-lightbox="assets/img/injeolmi-red-bean.webp"><img src="assets/img/injeolmi-red-bean.webp" alt="Injeolmi bingsu with sweet red bean, almonds and taiyaki" loading="lazy" /></button>
-          <button class="g" data-lightbox="assets/img/oreo-bingsu.webp"><img src="assets/img/oreo-bingsu.webp" alt="Oreo bingsu in a gold bowl" loading="lazy" /></button>
-          <button class="g" data-lightbox="assets/img/melon-bingsu.webp"><img src="assets/img/melon-bingsu.webp" alt="Melon bingsu held in front of the pink truck" loading="lazy" /></button>
-          <button class="g g--tall" data-lightbox="assets/img/menu-premium.webp"><img src="assets/img/menu-premium.webp" alt="Premium bingsu menu" loading="lazy" /></button>
-          <button class="g" data-lightbox="assets/video/strawberry-gold.jpg"><img src="assets/video/strawberry-gold.jpg" alt="Strawberry cheesecake bingsu" loading="lazy" /></button>
-          <button class="g" data-lightbox="assets/video/mango-drizzle.jpg"><img src="assets/video/mango-drizzle.jpg" alt="Mango cheesecake bingsu with Pocky" loading="lazy" /></button>
+        <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="Bingsu Reno photos">
+          <div class="carousel__track gallery__track" data-track tabindex="0">
+            <button class="g" data-slide data-lightbox="assets/img/strawberry-cheesecake.webp"><img src="assets/img/strawberry-cheesecake.webp" alt="Strawberry cheesecake bingsu" loading="lazy" /></button>
+            <button class="g" data-slide data-lightbox="assets/img/injeolmi-red-bean.webp"><img src="assets/img/injeolmi-red-bean.webp" alt="Injeolmi bingsu with sweet red bean, almonds and taiyaki" loading="lazy" /></button>
+            <button class="g" data-slide data-lightbox="assets/img/melon-bingsu.webp"><img src="assets/img/melon-bingsu.webp" alt="Melon bingsu held in front of the pink truck" loading="lazy" /></button>
+            <button class="g" data-slide data-lightbox="assets/img/oreo-bingsu.webp"><img src="assets/img/oreo-bingsu.webp" alt="Oreo bingsu in a gold bowl" loading="lazy" /></button>
+            <button class="g" data-slide data-lightbox="assets/video/mango-drizzle.jpg"><img src="assets/video/mango-drizzle.jpg" alt="Mango cheesecake bingsu with Pocky" loading="lazy" /></button>
+            <button class="g" data-slide data-lightbox="assets/img/mango-sticky-rice-matcha.webp"><img src="assets/img/mango-sticky-rice-matcha.webp" alt="Mango sticky rice and matcha" loading="lazy" /></button>
+            <button class="g" data-slide data-lightbox="assets/video/strawberry-gold.jpg"><img src="assets/video/strawberry-gold.jpg" alt="Strawberry cheesecake bingsu on a silver tray" loading="lazy" /></button>
+            <button class="g g--contain" data-slide data-lightbox="assets/img/menu-premium.webp"><img src="assets/img/menu-premium.webp" alt="Premium bingsu menu" loading="lazy" /></button>
+          </div>
+          <div class="carousel__controls carousel__controls--light">
+            <button class="carousel__btn" data-prev aria-label="Previous photos">‹</button>
+            <div class="carousel__dots" data-dots></div>
+            <button class="carousel__btn" data-next aria-label="Next photos">›</button>
+          </div>
         </div>
       </div>
     </section>

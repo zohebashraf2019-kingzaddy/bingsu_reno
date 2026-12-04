@@ -153,6 +153,48 @@
     btn.textContent = v.muted ? "🔈 Tap for sound" : "🔊 Sound on";
   }));
 
+  /* ---------- Carousels: ‹ › arrows, dots, keyboard ---------- */
+  $$("[data-carousel]").forEach(car => {
+    const track = $("[data-track]", car);
+    const slides = $$("[data-slide]", track);
+    const prev = $("[data-prev]", car), next = $("[data-next]", car), dotsWrap = $("[data-dots]", car);
+    const step = () => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return slides[0] ? slides[0].getBoundingClientRect().width + gap : track.clientWidth;
+    };
+    const perView = () => Math.max(1, Math.round(track.clientWidth / step()));
+    const pages = () => Math.max(1, slides.length - perView() + 1);
+    let dots = [];
+    const buildDots = () => {
+      dotsWrap.innerHTML = "";
+      dots = Array.from({ length: pages() }, (_, i) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.setAttribute("aria-label", "Go to slide " + (i + 1));
+        d.addEventListener("click", () => track.scrollTo({ left: i * step() }));
+        dotsWrap.appendChild(d);
+        return d;
+      });
+      dotsWrap.hidden = dots.length < 2;
+    };
+    const update = () => {
+      const i = Math.round(track.scrollLeft / step());
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
+    next.addEventListener("click", () => track.scrollBy({ left: step() }));
+    track.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); next.click(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
+    });
+    let t;
+    track.addEventListener("scroll", () => { cancelAnimationFrame(t); t = requestAnimationFrame(update); }, { passive: true });
+    addEventListener("resize", () => { buildDots(); update(); });
+    buildDots(); update();
+  });
+
   /* ---------- Reveal on scroll ---------- */
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); rv.unobserve(e.target); } }), { threshold: 0.15 });
   $$(".reveal").forEach(el => rv.observe(el));
